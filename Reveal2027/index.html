@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Imperio de los Sueños Reveal 2027: el evento donde presentamos The Shadow World: Legends, La Noche Eterna · Capítulo 3 «Amanecer» y Proyecto Madrid Z.">
+    <title>Imperio de los Sueños Reveal 2027 · Tres anuncios</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Imperio de los Sueños Reveal 2027">
+    <meta property="og:description" content="Tres anuncios: The Shadow World: Legends · La Noche Eterna · Capítulo 3 · Proyecto Madrid Z.">
+    <meta property="og:image" content="https://ciudadanoz.github.io/imperiodelossunos.github.io/img/reveal2027/og.jpg">
+    <meta property="og:url" content="https://ciudadanoz.github.io/imperiodelossunos.github.io/Reveal2027/index.html">
+    <meta property="og:site_name" content="Imperio de los Sueños">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Imperio de los Sueños Reveal 2027">
+    <meta name="twitter:description" content="Tres anuncios para 2027: The Shadow World: Legends, La Noche Eterna · Capítulo 3 y Proyecto Madrid Z.">
+    <meta name="twitter:image" content="https://ciudadanoz.github.io/imperiodelossunos.github.io/img/reveal2027/og.jpg">
+
+    <link rel="stylesheet" href="../style.css?v=9">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600;800&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =====================================================================
+           IMPERIO DE LOS SUEÑOS · REVEAL 2027
+
+           La pagina es dos cosas a la vez: una pagina web normal, que se baja
+           con la rueda, y un pase de diapositivas para presentar el evento en
+           directo. El boton «Modo presentacion» (o la tecla P) pone cada
+           bloque a pantalla completa y se avanza con las flechas.
+
+           Todo lo del pase esta en el bloque «MODO PRESENTACION» de mas abajo
+           y en el <script> del final: borrando los dos, la pagina sigue
+           funcionando como una pagina corriente.
+           ===================================================================== */
+        :root {
+            --rv-oro: #d4af37;
+            --rv-oro-claro: #f0d98a;
+            --rv-hueso: #ece7dd;
+            --rv-gris: #a7a2ae;
+        }
+
+        /* Cada bloque lleva el color del juego que anuncia */
+        .rv-slide      { --rv-acento: var(--rv-oro); --rv-acento-suave: var(--rv-oro-claro); --rv-tinte: 20, 18, 14; }
+        .rv-slide--tsw { --rv-acento: #a05ce0; --rv-acento-suave: #c58cf5; --rv-tinte: 32, 14, 54; }
+        .rv-slide--lne { --rv-acento: #e04858; --rv-acento-suave: #ff8a95; --rv-tinte: 38, 12, 16; }
+        .rv-slide--mz  { --rv-acento: #ff9d3c; --rv-acento-suave: #ffc98a; --rv-tinte: 36, 20, 8; }
+
+        /* ------------------------------------------------- La rejilla base */
+        .rv-slide {
+            position: relative;
+            padding: 7rem 5% 5rem;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .rv-dentro {
+            position: relative;
+            z-index: 3;
+            max-width: 1180px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Tinte de color del fondo */
+        .rv-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(var(--rv-tinte), 0.55) 0%, transparent 65%),
+                radial-gradient(ellipse at 50% 100%, rgba(var(--rv-tinte), 0.35) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Imagen de fondo: se pone con style="--rv-fondo-img: url(...)" */
+        .rv-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background-image: var(--rv-fondo-img, none);
+            background-size: cover;
+            background-position: center;
+            opacity: var(--rv-fondo-op, 0.16);
+            pointer-events: none;
+        }
+
+        /* ------------------------------------------------- Tipografia comun */
+        .rv-rotulo {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--rv-acento-suave);
+            margin-bottom: 1rem;
+        }
+
+        .rv-rotulo i { margin-right: 0.5rem; }
+
+        .rv-slide h2 {
+            font-size: clamp(2rem, 4.6vw, 3.3rem);
+            line-height: 1.14;
+            color: var(--rv-hueso);
+            margin-bottom: 1.2rem;
+        }
+
+        .rv-slide h3 {
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            color: var(--rv-acento-suave);
+            margin-bottom: 0.6rem;
+        }
+
+        .rv-slide p {
+            color: #cfc9d4;
+            font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+            line-height: 1.75;
+            max-width: 68ch;
+        }
+
+        .rv-slide p + p { margin-top: 1rem; }
+        .rv-slide b { color: var(--rv-hueso); font-weight: 600; }
+
+        .rv-centro { text-align: center; }
+        .rv-centro p { margin-left: auto; margin-right: auto; }
+
+        .rv-raya {
+            width: 110px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rv-acento), transparent);
+            margin: 1.6rem auto;
+        }
+
+        /* ------------------------------------------------- Portada */
+        .rv-portada {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .rv-estudio {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+            letter-spacing: clamp(4px, 1.1vw, 10px);
+            color: var(--rv-oro);
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+
+        .rv-portada h1 {
+            font-size: clamp(3rem, 11vw, 8rem);
+            line-height: 0.96;
+            letter-spacing: 2px;
+            color: #fff;
+            margin: 0;
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .rv-portada h1 span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.8rem, 2.2vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: clamp(3px, 1vw, 9px);
+            color: var(--rv-oro-claro);
+            margin-top: 1.1rem;
+        }
+
+        .rv-lema {
+            font-size: clamp(1rem, 1.7vw, 1.25rem) !important;
+            color: var(--rv-gris) !important;
+            margin-top: 1.6rem !important;
+        }
+
+        .rv-cuando {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 2rem !important;
+            padding: 0.7rem 1.6rem;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.07);
+            font-size: 0.86rem !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rv-oro-claro) !important;
+        }
+
+        /* ------------------------------------------------- Botones */
+        .rv-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.4rem;
+        }
+
+        .rv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.9rem;
+            border: 1px solid var(--rv-acento);
+            border-radius: 4px;
+            color: var(--rv-hueso);
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+        }
+
+        .rv-btn:hover,
+        .rv-btn:focus-visible {
+            background: var(--rv-acento);
+            color: #0a0a0d;
+            transform: translateY(-2px);
+        }
+
+        .rv-btn--lleno { background: var(--rv-acento); color: #0a0a0d; }
+        .rv-btn--lleno:hover, .rv-btn--lleno:focus-visible { background: var(--rv-acento-suave); }
+
+        /* ------------------------------------------------- Cartelera (el indice) */
+        .rv-cartelera {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+            margin-top: 2.6rem;
+            text-align: left;
+        }
+
+        .rv-ficha {
+            display: block;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            background: rgba(14, 13, 18, 0.72);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .rv-ficha:hover,
+        .rv-ficha:focus-visible { transform: translateY(-6px); border-color: var(--rv-f, var(--rv-oro)); }
+
+        .rv-ficha img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            opacity: 0.82;
+            transition: opacity 0.35s ease;
+        }
+
+        .rv-ficha:hover img { opacity: 1; }
+
+        .rv-ficha-cuerpo { padding: 1.3rem 1.4rem 1.6rem; }
+
+        .rv-num {
+            font-family: 'Cinzel', serif;
+            font-size: 0.76rem;
+            letter-spacing: 3px;
+            color: var(--rv-f, var(--rv-oro));
+        }
+
+        .rv-ficha h3 {
+            font-size: 1.2rem;
+            color: var(--rv-hueso);
+            margin: 0.4rem 0 0.5rem;
+        }
+
+        .rv-ficha p {
+            font-size: 0.92rem !important;
+            color: var(--rv-gris) !important;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .rv-cuando-peq {
+            display: block;
+            margin-top: 0.9rem;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rv-f, var(--rv-oro));
+        }
+
+        /* ------------------------------------------------- Cabecera de cada anuncio */
+        .rv-anuncio { text-align: center; }
+
+        .rv-anuncio-logo {
+            width: min(620px, 82vw);
+            max-height: 30vh;
+            object-fit: contain;
+            margin: 0 auto 1.2rem;
+            display: block;
+            filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.8));
+        }
+
+        .rv-anuncio h2 {
+            font-size: clamp(2.1rem, 5.6vw, 4rem);
+            letter-spacing: 1px;
+        }
+
+        .rv-anuncio-pie {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 1.5rem !important;
+            padding: 0.55rem 1.3rem;
+            border: 1px solid var(--rv-acento);
+            border-radius: 999px;
+            font-size: 0.78rem !important;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--rv-acento-suave) !important;
+        }
+
+        /* ------------------------------------------------- Dos columnas */
+        .rv-dos {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 2.8rem;
+            align-items: center;
+        }
+
+        .rv-dos--invertido { grid-template-columns: 1fr 1.05fr; }
+        .rv-dos--invertido .rv-dos-texto { order: 2; }
+
+        .rv-dos img {
+            width: 100%;
+            display: block;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .rv-pie {
+            margin-top: 0.7rem;
+            font-size: 0.78rem !important;
+            letter-spacing: 0.5px;
+            color: #8d8896 !important;
+            text-align: center;
+        }
+
+        /* ------------------------------------------------- Fichas de personaje */
+        .rv-gente {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .rv-persona {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            background: rgba(12, 11, 16, 0.7);
+        }
+
+        .rv-persona img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rv-persona-cuerpo { padding: 1.1rem 1.3rem 1.4rem; }
+        .rv-persona h3 { margin-bottom: 0.3rem; }
+
+        .rv-papel {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rv-gris);
+            margin-bottom: 0.7rem;
+        }
+
+        .rv-persona p { font-size: 0.95rem !important; }
+
+        /* ------------------------------------------------- Cifras */
+        .rv-cifras {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 2.2rem;
+        }
+
+        .rv-cifra {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            background: rgba(12, 11, 16, 0.6);
+        }
+
+        .rv-cifra b {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+            color: var(--rv-acento-suave);
+            line-height: 1.1;
+        }
+
+        .rv-cifra span {
+            display: block;
+            margin-top: 0.45rem;
+            font-size: 0.76rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--rv-gris);
+        }
+
+        /* ------------------------------------------------- Listas */
+        .rv-puntos { list-style: none; margin-top: 1.4rem; }
+
+        .rv-puntos li {
+            position: relative;
+            padding-left: 1.9rem;
+            margin-bottom: 0.85rem;
+            color: #cfc9d4;
+            font-size: clamp(0.95rem, 1.3vw, 1.04rem);
+            line-height: 1.65;
+        }
+
+        .rv-puntos li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7em;
+            width: 11px;
+            height: 2px;
+            background: var(--rv-acento);
+        }
+
+        /* ------------------------------------------------- Los seis dias */
+        .rv-dias {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .rv-dia {
+            padding: 1.1rem 1.2rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--rv-acento);
+            border-radius: 4px;
+            background: rgba(12, 11, 16, 0.65);
+        }
+
+        .rv-dia b {
+            display: block;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--rv-acento-suave);
+            line-height: 1.2;
+        }
+
+        .rv-dia span {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.88rem;
+            color: var(--rv-gris);
+            line-height: 1.55;
+        }
+
+        /* ------------------------------------------------- Pixel art y citas */
+        .rv-pix { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+        .rv-terminal {
+            font-family: 'VT323', monospace;
+            font-size: clamp(1.2rem, 2vw, 1.6rem) !important;
+            letter-spacing: 1px;
+            line-height: 1.35 !important;
+            color: var(--rv-acento-suave) !important;
+            border-left: 3px solid var(--rv-acento);
+            padding-left: 1.1rem;
+            margin-top: 1.6rem;
+        }
+
+        /* ------------------------------------------------- Galeria */
+        .rv-galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-top: 2rem;
+        }
+
+        .rv-galeria img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .rv-galeria img:hover { transform: scale(1.03); }
+
+        /* ------------------------------------------------- Cierre */
+        .rv-resumen {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem;
+            margin-top: 2.4rem;
+            text-align: left;
+        }
+
+        .rv-resumen div {
+            padding: 1.4rem;
+            border-top: 2px solid var(--rv-r, var(--rv-oro));
+            background: rgba(12, 11, 16, 0.6);
+        }
+
+        .rv-resumen h3 { font-size: 1.02rem; color: var(--rv-r, var(--rv-oro)); }
+        .rv-resumen p { font-size: 0.9rem !important; margin: 0; }
+
+        /* =====================================================================
+           MODO PRESENTACION
+           Con la clase «presenta» en <html>, cada bloque pasa a ocupar la
+           pantalla entera y se avanza de uno en uno.
+           ===================================================================== */
+        html.presenta body { overflow: hidden; }
+
+        html.presenta .navbar,
+        html.presenta footer,
+        html.presenta .rv-solo-web { display: none !important; }
+
+        html.presenta .rv-pase {
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        html.presenta .rv-slide {
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3.5rem 4% 4.5rem;
+            overflow-y: auto;
+            border-bottom: 0;
+        }
+
+        /* En pantalla completa todo encoge para que quepa entero */
+        html.presenta .rv-slide h2 { font-size: clamp(1.7rem, 3.6vw, 2.9rem); }
+        html.presenta .rv-slide p  { font-size: clamp(0.92rem, 1.2vw, 1.02rem); }
+        html.presenta .rv-dos img { max-height: 56vh; object-fit: cover; }
+        html.presenta .rv-persona img { max-height: 28vh; }
+        html.presenta .rv-anuncio-logo { max-height: 32vh; }
+        html.presenta .rv-galeria img { aspect-ratio: 16 / 10; }
+        html.presenta .rv-cifra { padding: 1.1rem 0.8rem; }
+
+        /* El mando: barra de avance, contador y salida */
+        .rv-mando {
+            position: fixed;
+            inset: auto 0 0 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.7rem 1.4rem;
+            background: linear-gradient(to top, rgba(5, 5, 8, 0.94), transparent);
+            font-size: 0.76rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rv-gris);
+        }
+
+        html.presenta .rv-mando { display: flex; }
+
+        .rv-barra {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .rv-barra i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--rv-oro);
+            transition: width 0.35s ease;
+        }
+
+        .rv-mando button {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            color: var(--rv-gris);
+            font: inherit;
+            padding: 0.35rem 0.75rem;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .rv-mando button:hover,
+        .rv-mando button:focus-visible { color: var(--rv-hueso); border-color: var(--rv-oro); }
+
+        .rv-contador { font-variant-numeric: tabular-nums; min-width: 4.2rem; text-align: right; }
+
+        /* Recordatorio de teclas, solo al entrar */
+        .rv-ayuda {
+            position: fixed;
+            top: 1.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1200;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            background: rgba(8, 8, 12, 0.92);
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--rv-gris);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .rv-ayuda.visible { opacity: 1; }
+
+        .rv-ayuda kbd {
+            font-family: 'Montserrat', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            padding: 0 0.35rem;
+            margin: 0 0.15rem;
+            color: var(--rv-hueso);
+        }
+
+        /* Sin javascript el boton de presentar no sirve de nada */
+        .rv-presentar[hidden] { display: none; }
+
+        /* ------------------------------------------------- Pantallas pequenas */
+        @media (max-width: 900px) {
+            .rv-cartelera,
+            .rv-cifras,
+            .rv-dias,
+            .rv-galeria,
+            .rv-resumen { grid-template-columns: repeat(2, 1fr); }
+            .rv-dos,
+            .rv-dos--invertido { grid-template-columns: 1fr; gap: 1.8rem; }
+            .rv-dos--invertido .rv-dos-texto { order: 0; }
+        }
+
+        @media (max-width: 620px) {
+            .rv-slide { padding: 5.5rem 6% 3.5rem; }
+            .rv-cartelera,
+            .rv-cifras,
+            .rv-dias,
+            .rv-galeria,
+            .rv-resumen,
+            .rv-gente { grid-template-columns: 1fr; }
+            .rv-mando { font-size: 0.68rem; gap: 0.6rem; padding: 0.6rem 0.8rem; }
+            .rv-oculta-peq { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.presenta .rv-pase { scroll-behavior: auto; }
+            .rv-ficha, .rv-btn, .rv-galeria img, .rv-barra i, .rv-ficha img { transition: none; }
+            .rv-ficha:hover, .rv-btn:hover, .rv-galeria img:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo-text" style="text-decoration:none;">Imperio de los Sueños</a>
+        <nav id="mainNav">
+            <a href="../index.html#home">Inicio</a>
+            <a href="../index.html#games">Juegos</a>
+            <a href="../TSW2027/index.html">TSW 2027</a>
+            <a href="index.html" class="nav-cta nav-reveal">Reveal 2027</a>
+            <a href="../launcher/index.html">Launcher</a>
+            <a href="../Biblioteca/index.html">Libros</a>
+            <a href="../UNIVERSO/index.html">Universo</a>
+            <a href="../index.html#about">Nosotros</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="rv-pase" id="pase">
+
+    <!-- ========================================================= 1 · PORTADA -->
+    <section class="rv-slide rv-portada" id="portada" style="--rv-fondo-img: url('../img/reveal2027/portada.jpg'); --rv-fondo-op: 0.12;">
+        <div class="rv-dentro">
+            <p class="rv-estudio">Imperio de los Sueños</p>
+            <h1>REVEAL 2027<span>Evento de anuncios</span></h1>
+            <p class="rv-lema">Tres juegos. Un estudio. Todo lo que llega el año que viene.</p>
+
+            <!-- FECHA DEL EVENTO · cambia esta linea cuando haya dia y hora -->
+            <p class="rv-cuando"><i class="fas fa-calendar-days"></i> Fecha por anunciar</p>
+
+            <div class="rv-botones">
+                <a href="#cartelera" class="rv-btn rv-btn--lleno"><i class="fas fa-angles-down"></i> Ver los anuncios</a>
+                <button type="button" class="rv-btn rv-presentar" id="btnPresentar" hidden>
+                    <i class="fas fa-display"></i> Modo presentación
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 2 · CARTELERA -->
+    <section class="rv-slide" id="cartelera">
+        <div class="rv-dentro rv-centro">
+            <p class="rv-rotulo"><i class="fas fa-list-ol"></i> El programa</p>
+            <h2>Tres anuncios</h2>
+            <p>Un juego que estrena saga, un capítulo que cierra una historia y un proyecto
+                que no habíamos enseñado nunca.</p>
+
+            <div class="rv-cartelera">
+                <a class="rv-ficha" href="#tsw" style="--rv-f: #c58cf5;">
+                    <img src="../img/reveal2027/tsw-titulo.jpg" alt="Pantalla de título de The Shadow World Legends." loading="lazy">
+                    <div class="rv-ficha-cuerpo">
+                        <span class="rv-num">ANUNCIO 01</span>
+                        <h3>The Shadow World: Legends</h3>
+                        <p>La precuela de <i>Origin</i>: quinientos años antes de todo lo que ya conoces.</p>
+                        <span class="rv-cuando-peq">Finales de 2027 · principios de 2028</span>
+                    </div>
+                </a>
+                <a class="rv-ficha" href="#lne" style="--rv-f: #ff8a95;">
+                    <img src="../img/reveal2027/lne-bunker.jpg" alt="El búnker de la radio pirata bajo Madrid." class="rv-pix" loading="lazy">
+                    <div class="rv-ficha-cuerpo">
+                        <span class="rv-num">ANUNCIO 02</span>
+                        <h3>La Noche Eterna · Capítulo 3</h3>
+                        <p>Se llama <i>Amanecer</i>. Seis días. Y es el último.</p>
+                        <span class="rv-cuando-peq">En escritura · 2027</span>
+                    </div>
+                </a>
+                <a class="rv-ficha" href="#mz" style="--rv-f: #ffc98a;">
+                    <img src="../img/reveal2027/mz-granvia.jpg" alt="Las calles de Madrid tomadas por los zombis." class="rv-pix" loading="lazy">
+                    <div class="rv-ficha-cuerpo">
+                        <span class="rv-num">ANUNCIO 03</span>
+                        <h3>Proyecto Madrid Z</h3>
+                        <p>Un MMO de supervivencia zombi sobre el Madrid real, en el navegador.</p>
+                        <span class="rv-cuando-peq">Primer anuncio · en desarrollo</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 3 · TSW · ANUNCIO -->
+    <section class="rv-slide rv-slide--tsw" id="tsw" style="--rv-fondo-img: url('../img/tsw2027/catedral.jpg'); --rv-fondo-op: 0.2;">
+        <div class="rv-dentro rv-anuncio">
+            <p class="rv-rotulo"><i class="fas fa-dice-d20"></i> Anuncio 01</p>
+            <img src="../img/tsw2027/logo.png" alt="The Shadow World Legends" class="rv-anuncio-logo">
+            <p>Una nueva entrega de la saga <b>The Shadow World</b>. Y la primera de todas en el
+                tiempo: la <b>precuela</b> de <i>The Shadow World Origin</i>, quinientos años
+                antes de que exista Ciudad Esperanza.</p>
+            <p class="rv-anuncio-pie"><i class="fas fa-hourglass-half"></i> Finales de 2027 · principios de 2028</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 4 · TSW · EL MUNDO -->
+    <section class="rv-slide rv-slide--tsw">
+        <div class="rv-dentro">
+            <div class="rv-dos">
+                <div class="rv-dos-texto">
+                    <p class="rv-rotulo">El origen</p>
+                    <h2>Un lienzo para olvidar la guerra</h2>
+                    <p>Una pintora quiso <b>disuadir a los suyos de una guerra</b> y, para
+                        conseguirlo, dedicó su vida a pintar un mundo entero de historias. Ese
+                        mundo se llamó <b>Narak´Zul</b> y acabó existiendo de verdad.</p>
+                    <p>Con él se coló su miedo. Narak´Zul está infestado de <b>aberraciones</b>
+                        nacidas de la violencia que ella había vivido, y lo gobierna el fanatismo
+                        de quienes la adoran sin haberla visto nunca.</p>
+                    <ul class="rv-puntos">
+                        <li>Quinientos años antes del libro mágico y de la caída de Santuario.</li>
+                        <li>Mucho antes de que se levante <b>Ciudad Esperanza</b> sobre estas ruinas.</li>
+                        <li>Bajo la <b>catedral oscura</b> donde un día la veneraron como diosa.</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="../img/tsw2027/esqueletos.jpg" alt="La Fundadora frente a una horda de esqueletos bajo la luna púrpura." loading="lazy">
+                    <p class="rv-pie">Arte de ambiente · no representa el aspecto final del juego</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 5 · TSW · PERSONAJES -->
+    <section class="rv-slide rv-slide--tsw">
+        <div class="rv-dentro">
+            <p class="rv-rotulo">Los protagonistas</p>
+            <h2>La diosa que no quería serlo y el hombre que eligió olvidar</h2>
+            <div class="rv-gente">
+                <article class="rv-persona">
+                    <img src="../img/tsw2027/fundadora.jpg" alt="La Fundadora, creadora de Narak´Zul." loading="lazy">
+                    <div class="rv-persona-cuerpo">
+                        <h3>La Fundadora</h3>
+                        <span class="rv-papel">Creadora de Narak´Zul</span>
+                        <p>La veneran como diosa. Ella sabe que las aberraciones que infestan su
+                            mundo salieron de su propio miedo, y camina por su creación buscando
+                            la forma de arreglarla.</p>
+                    </div>
+                </article>
+                <article class="rv-persona">
+                    <img src="../img/tsw2027/censor.jpg" alt="El Censor, guardián de la catedral oscura." loading="lazy">
+                    <div class="rv-persona-cuerpo">
+                        <h3>El Censor</h3>
+                        <span class="rv-papel">Guardián de la catedral oscura</span>
+                        <p>Usa la magia para el olvido. Sostiene que, en un mundo así,
+                            <b>censurar es lo mejor que te puede pasar</b> después de ver lo que
+                            ocurre bajo la magia oscura.</p>
+                    </div>
+                </article>
+            </div>
+            <p class="rv-pie">Los dos ya tienen diseño dentro del juego: los sprites están en la
+                página de <a href="../TSW2027/index.html" style="color:var(--rv-acento-suave);">TSW 2027</a>.</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 6 · TSW · EL ENEMIGO -->
+    <section class="rv-slide rv-slide--tsw">
+        <div class="rv-dentro">
+            <div class="rv-dos rv-dos--invertido">
+                <div class="rv-dos-texto">
+                    <p class="rv-rotulo">El enemigo</p>
+                    <h2>La Media Luna</h2>
+                    <p>Magos exiliados de la iglesia de La Fundadora que decidieron usar la magia
+                        <b>para su propio beneficio y su propio poder</b>, sin pensar en el bien
+                        común.</p>
+                    <p>Los fundó <b>Maverikc, El Vidente</b>. Antes de serlo pedía limosna a las
+                        puertas de la catedral. Dicen que los dioses le bendijeron: la suerte y la
+                        riqueza le cayeron del cielo y aprendió a usar la magia. Jamás volvió a
+                        ayudar a nadie que estuviera donde él había estado.</p>
+                    <p class="rv-terminal">«El poder lo había corrompido.»</p>
+                </div>
+                <div>
+                    <img src="../img/tsw2027/vidente.jpg" alt="Maverikc, El Vidente, fundador del clan de la Media Luna." loading="lazy">
+                </div>
+            </div>
+            <div class="rv-botones rv-solo-web">
+                <a href="../TSW2027/index.html" class="rv-btn"><i class="fas fa-arrow-right"></i> Toda la información del juego</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 7 · LNE · ANUNCIO -->
+    <section class="rv-slide rv-slide--lne" id="lne" style="--rv-fondo-img: url('../img/reveal2027/lne-bunker.jpg'); --rv-fondo-op: 0.22;">
+        <div class="rv-dentro rv-anuncio">
+            <p class="rv-rotulo"><i class="fas fa-tower-broadcast"></i> Anuncio 02</p>
+            <h2>La Noche Eterna<br><span style="color:var(--rv-acento-suave);">Capítulo 3 · «Amanecer»</span></h2>
+            <p>Nueva Berlín lleva diez años sin ver el sol. Los dos primeros capítulos ya se
+                pueden jugar. <b>Este es el último</b>: el que cierra la historia de Elías, de
+                Julia y de la Orden del Sol Negro.</p>
+            <p class="rv-anuncio-pie"><i class="fas fa-pen-nib"></i> En escritura · 2027</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 8 · LNE · LA EMISORA -->
+    <section class="rv-slide rv-slide--lne">
+        <div class="rv-dentro">
+            <div class="rv-dos">
+                <div class="rv-dos-texto">
+                    <p class="rv-rotulo">Dónde empieza</p>
+                    <h2>Una frecuencia prohibida</h2>
+                    <p>El Capítulo 2 se cerraba con un cabo suelto. El Capítulo 3 empieza ahí, y
+                        lo hace en un sitio nuevo: <b>un búnker bajo Madrid</b> convertido en
+                        emisora pirata.</p>
+                    <p>Al micrófono está <b>Julia Aranda</b>, la Voz de Madrid. Llegan mensajes de
+                        células de toda Europa y Elías decide, uno a uno, qué sale en antena:
+                        <b>emitir</b>, <b>cifrar</b> o <b>callar</b>.</p>
+                    <p class="rv-terminal">«Aquí la Voz de Madrid. Si me oís, es que<br>todavía no os lo han quitado todo.»</p>
+                </div>
+                <div>
+                    <img src="../img/reveal2027/lne-julia.jpg" alt="Julia Aranda al micrófono en la emisora pirata." class="rv-pix" loading="lazy">
+                    <p class="rv-pie">Del corto «La Voz de Madrid», hecho con el motor de pixel art del juego</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 9 · LNE · EL DILEMA -->
+    <section class="rv-slide rv-slide--lne">
+        <div class="rv-dentro rv-centro">
+            <p class="rv-rotulo">La idea del capítulo</p>
+            <h2>Callar protege la red.<br>Hablar gana la guerra.</h2>
+            <p>La radio es lo que levanta a la gente contra la Orden… y también lo que deja
+                rastro. <b>No se pueden hacer del todo las dos cosas.</b> Dos medidores nuevos
+                llevan la cuenta de cada emisión.</p>
+            <div class="rv-dos" style="margin-top: 2.2rem;">
+                <div>
+                    <img src="../img/reveal2027/lne-velas.jpg" alt="Una fachada entera con velas encendidas en las ventanas." class="rv-pix" loading="lazy">
+                    <p class="rv-pie"><b>ALCANCE</b> · cuánta gente escucha y se levanta</p>
+                </div>
+                <div>
+                    <img src="../img/reveal2027/lne-helios.jpg" alt="Una central Helios rodeada de noche." class="rv-pix" loading="lazy">
+                    <p class="rv-pie"><b>RASTRO</b> · cuánta voz de Julia graba la Orden</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 10 · LNE · RUTH Y ANSELMO -->
+    <section class="rv-slide rv-slide--lne">
+        <div class="rv-dentro">
+            <p class="rv-rotulo">Quién está en el búnker</p>
+            <h2>El Libro de los Nombres</h2>
+            <div class="rv-gente">
+                <article class="rv-persona">
+                    <img src="../img/reveal2027/lne-ruth.jpg" alt="Ruth Adler leyendo el Libro de los Nombres." class="rv-pix" loading="lazy">
+                    <div class="rv-persona-cuerpo">
+                        <h3>Ruth Adler</h3>
+                        <span class="rv-papel">71 años · la mujer del libro</span>
+                        <p>Recuerda Madrid mejor que nadie y ya imprimía las octavillas de Julia.
+                            Elías le dicta de memoria <b>todos los expedientes que memorizó</b> en
+                            el Ministerio y en las colonias, y ella los lee en antena. Es, por fin,
+                            la recompensa de la mecánica de MEMORIZAR.</p>
+                    </div>
+                </article>
+                <article class="rv-persona">
+                    <img src="../img/reveal2027/lne-anselmo.jpg" alt="Anselmo, el hombre del parche, vigilando la emisora." class="rv-pix" loading="lazy">
+                    <div class="rv-persona-cuerpo">
+                        <h3>Anselmo</h3>
+                        <span class="rv-papel">El hombre del parche · Distrito 9</span>
+                        <p>Pelo blanco, un parche desde la Noche Larga y la pistola siempre a
+                            mano. Es la seguridad de la emisora y habla poco: cuando hay peligro,
+                            su frase es siempre la misma.</p>
+                        <p class="rv-terminal" style="margin-top: 0.9rem;">«Tranquila. Sigue hablando.»</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 11 · LNE · LOS SEIS DIAS -->
+    <section class="rv-slide rv-slide--lne">
+        <div class="rv-dentro rv-centro">
+            <p class="rv-rotulo">La estructura</p>
+            <h2>Seis días</h2>
+            <p>Más corto y más tenso que el Capítulo 2. Y lo que decidiste en los dos capítulos
+                anteriores cambia cómo empieza este.</p>
+            <div class="rv-dias">
+                <div class="rv-dia"><b>Día 1 · La Voz</b><span>La emisora bajo Madrid. Qué sale en antena y qué se calla.</span></div>
+                <div class="rv-dia"><b>Día 2 · El Libro</b><span>Reconstruir los expedientes de memoria, con Ruth.</span></div>
+                <div class="rv-dia"><b>Día 3 · El juicio</b><span>Las pruebas que guardaste en el Archivo de Lumen.</span></div>
+                <div class="rv-dia"><b>Día 4 · Las centrales</b><span>El mapa de operaciones, pero a escala de continente.</span></div>
+                <div class="rv-dia"><b>Día 5 · La reserva</b><span>Infiltrarse en Helios Norte.</span></div>
+                <div class="rv-dia"><b>Día 6 · El amanecer</b><span>El asalto final. Y los finales.</span></div>
+            </div>
+            <div class="rv-botones rv-solo-web">
+                <a href="../NocheEterna/index.html" class="rv-btn"><i class="fas fa-gamepad"></i> Juega ya los capítulos 1 y 2</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 12 · MZ · ANUNCIO -->
+    <section class="rv-slide rv-slide--mz" id="mz" style="--rv-fondo-img: url('../img/reveal2027/mz-granvia.jpg'); --rv-fondo-op: 0.2;">
+        <div class="rv-dentro rv-anuncio">
+            <p class="rv-rotulo"><i class="fas fa-biohazard"></i> Anuncio 03</p>
+            <img src="../img/reveal2027/mz-titulo.jpg" alt="Madrid Z" class="rv-anuncio-logo rv-pix">
+            <p>Un <b>MMO 2D de supervivencia zombi</b> sobre el Madrid real, que se juega en el
+                navegador. Es el proyecto que llevábamos tiempo sin enseñar, y hoy sale por
+                primera vez.</p>
+            <p class="rv-anuncio-pie"><i class="fas fa-flask"></i> Primer anuncio · en desarrollo</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 13 · MZ · EL MAPA -->
+    <section class="rv-slide rv-slide--mz">
+        <div class="rv-dentro">
+            <div class="rv-dos">
+                <div class="rv-dos-texto">
+                    <p class="rv-rotulo">El mapa</p>
+                    <h2>Madrid, calle por calle</h2>
+                    <p>El mapa no está inventado: está generado a partir de los datos reales de
+                        <b>OpenStreetMap</b>. De Moncloa a Las Ventas y hasta Vallecas, a escala,
+                        con sus manzanas, sus plazas, sus parques y su metro.</p>
+                    <p>Se empieza en uno de cuatro campamentos y se sale a buscar comida, armas y
+                        medicinas por los barrios de verdad. Y sí: <b>se puede entrar en los
+                        edificios</b>, y cada monumento tiene su propia planta dibujada.</p>
+                    <p class="rv-terminal">Madrid a escala real: 8,5 × 7,2 km</p>
+                </div>
+                <div>
+                    <img src="../img/reveal2027/mz-mapa.jpg" alt="El mapa de Madrid dentro del juego, con los nombres de los barrios." class="rv-pix" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= 14 · MZ · CIFRAS -->
+    <section class="rv-slide rv-slide--mz">
+        <div class="rv-dentro rv-centro">
+            <p class="rv-rotulo">De qué tamaño hablamos</p>
+            <h2>Una ciudad entera</h2>
+            <div class="rv-cifras">
+                <div class="rv-cifra"><b>8,5 × 7,2</b><span>kilómetros de Madrid</span></div>
+                <div class="rv-cifra"><b>35</b><span>barrios reales</span></div>
+                <div class="rv-cifra"><b>5.230</b><span>interiores</span></div>
+                <div class="rv-cifra"><b>4</b><span>campamentos y facciones</span></div>
+                <div class="rv-cifra"><b>20</b><span>estaciones de metro</span></div>
+                <div class="rv-cifra"><b>7</b><span>habilidades que subir</span></div>
+            </div>
+            <p style="margin-top: 1.8rem;">Palacio Real, la Almudena, el Prado, el Reina Sofía,
+                Atocha, Cibeles, San Miguel, el Teatro Real, el Gregorio Marañón, Conde Duque, el
+                Capitol, la Torre de Madrid, la Casa de Correos, el estadio de Vallecas…
+                <b>todos tienen planta propia por dentro</b>.</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 15 · MZ · CAMPAMENTOS -->
+    <section class="rv-slide rv-slide--mz">
+        <div class="rv-dentro">
+            <p class="rv-rotulo">Dónde empiezas</p>
+            <h2>Cuatro campamentos, cuatro formas de sobrevivir</h2>
+            <ul class="rv-puntos">
+                <li><b>Campamento Sol</b> — la Hermandad del Kilómetro 0. Grande, ruidoso y lleno de gente: el mejor sitio para encontrar compañía y comerciar.</li>
+                <li><b>Plaza Mayor</b> — los Soportales. Una fortaleza de piedra con unos pocos arcos de entrada, y la memoria de la ciudad.</li>
+                <li><b>Las Ventas</b> — la Cuadrilla. Dentro del ruedo, tras muros de ladrillo y una sola puerta. Gente dura y buenos herreros.</li>
+                <li><b>Resistencia Madrid Sur</b> — Vallekas no se rinde. Mucho botín, muchos zombis y vecinos que no dejan a nadie atrás.</li>
+            </ul>
+            <div class="rv-galeria">
+                <img src="../img/reveal2027/mz-sol.jpg" alt="El campamento de la Puerta del Sol." class="rv-pix" loading="lazy">
+                <img src="../img/reveal2027/mz-retiro.jpg" alt="El Palacio de Cristal del Retiro, marcado como zona de peligro." class="rv-pix" loading="lazy">
+                <img src="../img/reveal2027/mz-interior.jpg" alt="El interior de un edificio, con su mobiliario." class="rv-pix" loading="lazy">
+            </div>
+            <p class="rv-pie">Imágenes de una versión en desarrollo · callejero © colaboradores de OpenStreetMap (ODbL)</p>
+        </div>
+    </section>
+
+    <!-- ========================================================= 16 · CIERRE -->
+    <section class="rv-slide" id="cierre" style="--rv-fondo-img: url('../img/reveal2027/portada.jpg'); --rv-fondo-op: 0.1;">
+        <div class="rv-dentro rv-centro">
+            <p class="rv-rotulo"><i class="fas fa-flag-checkered"></i> Eso es todo</p>
+            <h2>Esto es lo que viene</h2>
+            <div class="rv-raya"></div>
+            <div class="rv-resumen">
+                <div style="--rv-r: #c58cf5;">
+                    <h3>The Shadow World: Legends</h3>
+                    <p>La precuela de la saga. Finales de 2027 · principios de 2028.</p>
+                </div>
+                <div style="--rv-r: #ff8a95;">
+                    <h3>La Noche Eterna · Capítulo 3</h3>
+                    <p>«Amanecer». Seis días y el final de la historia. En escritura.</p>
+                </div>
+                <div style="--rv-r: #ffc98a;">
+                    <h3>Proyecto Madrid Z</h3>
+                    <p>Supervivencia zombi en el Madrid real, en el navegador. En desarrollo.</p>
+                </div>
+            </div>
+            <p style="margin-top: 2.2rem;">Gracias por estar. Las novedades se cuentan primero en
+                el Discord y en el canal de YouTube.</p>
+            <div class="rv-botones">
+                <a href="https://discord.gg/WygZEc54A8" class="rv-btn rv-btn--lleno" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>
+                <a href="https://www.youtube.com/@Imperio_De_Los_Suenos" class="rv-btn" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+                <a href="../index.html#games" class="rv-btn rv-solo-web"><i class="fas fa-gamepad"></i> Nuestros juegos</a>
+            </div>
+        </div>
+    </section>
+
+    </div><!-- /.rv-pase -->
+
+    <!-- El mando del modo presentacion -->
+    <div class="rv-mando" id="mando">
+        <span class="rv-oculta-peq">Reveal 2027</span>
+        <span class="rv-barra"><i id="barraAvance"></i></span>
+        <span class="rv-contador" id="contador">1 / 16</span>
+        <button type="button" id="btnAnterior" aria-label="Anterior"><i class="fas fa-chevron-up"></i></button>
+        <button type="button" id="btnSiguiente" aria-label="Siguiente"><i class="fas fa-chevron-down"></i></button>
+        <button type="button" id="btnPantalla" aria-label="Pantalla completa"><i class="fas fa-expand"></i></button>
+        <button type="button" id="btnSalir">Salir</button>
+    </div>
+
+    <p class="rv-ayuda" id="ayuda">
+        <kbd>←</kbd><kbd>→</kbd> cambiar de pantalla · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> salir
+    </p>
+
+    <footer id="about">
+        <div class="footer-content">
+            <div class="about-us">
+                <h3>Sobre el Estudio</h3>
+                <p>Imperio de los Sueños es un estudio de desarrollo de videojuegos independiente, apasionado y dedicado a crear experiencias con atmósferas envolventes y sistemas de juego profundos.</p>
+            </div>
+            <div class="socials">
+                <a href="https://x.com/Oscar31741727" aria-label="Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://discord.gg/WygZEc54A8" aria-label="Discord" target="_blank"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@Imperio_De_Los_Suenos" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Imperio de los Sueños. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../menu.js"></script>
+    <script>
+    /* =====================================================================
+       MODO PRESENTACION
+
+       Pone la clase «presenta» en <html>: cada bloque ocupa la pantalla y se
+       avanza con las flechas, la barra espaciadora o los botones de abajo.
+       Sin javascript la pagina se lee igual, de arriba abajo; por eso el
+       boton de entrar esta oculto hasta que llega este script.
+       ===================================================================== */
+    (function () {
+        var raiz   = document.documentElement;
+        var pase   = document.getElementById('pase');
+        var ayuda  = document.getElementById('ayuda');
+        var barra  = document.getElementById('barraAvance');
+        var cuenta = document.getElementById('contador');
+        var entrar = document.getElementById('btnPresentar');
+        var slides = Array.prototype.slice.call(pase.querySelectorAll('.rv-slide'));
+        var actual = 0;
+        var espera = null;
+        var moviendo = false;   // hay un salto en marcha: el desplazamiento no manda
+
+        entrar.hidden = false;
+        cuenta.textContent = '1 / ' + slides.length;
+
+        function pinta() {
+            cuenta.textContent = (actual + 1) + ' / ' + slides.length;
+            barra.style.width = ((actual + 1) / slides.length * 100) + '%';
+        }
+
+        function ir(i) {
+            actual = Math.max(0, Math.min(slides.length - 1, i));
+            moviendo = true;
+            slides[actual].scrollIntoView({ block: 'start' });
+            pinta();
+        }
+
+        // Si se desplaza a mano (rueda o dedo), el contador sigue al bloque visible.
+        // Mientras dura un salto nuestro no se toca nada: el desplazamiento suave
+        // pasa por todos los bloques de en medio y pondria el numero equivocado.
+        pase.addEventListener('scroll', function () {
+            if (!raiz.classList.contains('presenta')) return;
+            clearTimeout(espera);
+            espera = setTimeout(function () {
+                var alto = pase.clientHeight || 1;
+                if (moviendo) {
+                    // ¿ha llegado ya? Entonces se devuelve el mando a la rueda
+                    if (Math.abs(pase.scrollTop - actual * alto) < 6) moviendo = false;
+                    return;
+                }
+                var i = Math.round(pase.scrollTop / alto);
+                if (i !== actual && i >= 0 && i < slides.length) { actual = i; pinta(); }
+            }, 120);
+        }, { passive: true });
+
+        function abre() {
+            // Se entra por el bloque que se estaba mirando
+            var y = window.scrollY + window.innerHeight / 2;
+            actual = 0;
+            slides.forEach(function (s, i) { if (s.offsetTop <= y) actual = i; });
+
+            raiz.classList.add('presenta');
+            // De golpe, no con la animacion suave: si no, se entra viendo pasar
+            // todos los bloques anteriores
+            pase.style.scrollBehavior = 'auto';
+            pase.scrollTop = actual * pase.clientHeight;
+            moviendo = false;
+            requestAnimationFrame(function () { pase.style.scrollBehavior = ''; });
+            pinta();
+
+            ayuda.classList.add('visible');
+            setTimeout(function () { ayuda.classList.remove('visible'); }, 4500);
+        }
+
+        function cierra() {
+            if (!raiz.classList.contains('presenta')) return;
+            var destino = slides[actual];
+            raiz.classList.remove('presenta');
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+            // Vuelve a la pagina normal por donde se estaba
+            destino.scrollIntoView({ block: 'start' });
+        }
+
+        function pantallaCompleta() {
+            if (document.fullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen();
+            } else if (raiz.requestFullscreen) {
+                raiz.requestFullscreen().catch(function () {});
+            }
+        }
+
+        entrar.addEventListener('click', abre);
+        document.getElementById('btnSalir').addEventListener('click', cierra);
+        document.getElementById('btnAnterior').addEventListener('click', function () { ir(actual - 1); });
+        document.getElementById('btnSiguiente').addEventListener('click', function () { ir(actual + 1); });
+        document.getElementById('btnPantalla').addEventListener('click', pantallaCompleta);
+
+        document.addEventListener('keydown', function (e) {
+            var enPase = raiz.classList.contains('presenta');
+
+            // «P» entra en el pase desde la pagina normal
+            if (!enPase && (e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault(); abre(); return;
+            }
+            if (!enPase) return;
+
+            switch (e.key) {
+                case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+                    e.preventDefault(); ir(actual + 1); break;
+                case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+                    e.preventDefault(); ir(actual - 1); break;
+                case 'Home': e.preventDefault(); ir(0); break;
+                case 'End':  e.preventDefault(); ir(slides.length - 1); break;
+                case 'f': case 'F': e.preventDefault(); pantallaCompleta(); break;
+                case 'Escape': e.preventDefault(); cierra(); break;
+            }
+        });
+
+        // Dentro del pase, los enlaces del indice saltan al bloque en vez de recargar
+        pase.addEventListener('click', function (e) {
+            if (!raiz.classList.contains('presenta')) return;
+            var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+            if (!a) return;
+            var destino = document.querySelector(a.getAttribute('href'));
+            if (!destino) return;
+            e.preventDefault();
+            ir(slides.indexOf(destino));
+        });
+    })();
+    </script>
+</body>
+</html>
