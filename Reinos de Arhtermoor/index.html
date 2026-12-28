@@ -20,7 +20,7 @@
     <!-- CSS Principal para utilidades y consistencia -->
     <link rel="stylesheet" href="../style.css?v=9">
     <!-- CSS Específico del juego -->
-    <link rel="stylesheet" href="game-style.css?v=10">
+    <link rel="stylesheet" href="game-style.css?v=11">
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -48,12 +48,16 @@
     <!-- =========================================================== PORTADA -->
     <section class="game-hero">
         <div class="bg-container">
-            <img src="img/portada-castillo.jpg" alt="Reinos de Aethermoor - Castillo" class="game-bg">
+            <!-- Es la misma ilustración de portada, recortada por arriba del logo
+                 que lleva impreso: el emblema de la portada ya va aparte. -->
+            <img src="img/portada-castillo-hero.jpg" alt="Reinos de Aethermoor - Castillo" class="game-bg">
         </div>
         <div class="video-overlay dark"></div>
         <div class="hero-content">
-            <img src="img/logo-athermoor.png" alt="Reinos de Aethermoor Logo"
-                class="main-logo float-anim athermoor-logo">
+            <div class="logo-epico">
+                <img src="img/logo-athermoor-2027.png" alt="Realms of Athermoor · Idle Fantasy Adventure"
+                    class="main-logo float-anim athermoor-logo" width="1400" height="481" fetchpriority="high">
+            </div>
             <!-- El h1 está oculto visualmente pero sirve para SEO -->
             <h1 class="sr-only">Reinos de Aethermoor</h1>
             <p class="fade-in lore-text">Forja tu destino en un mundo donde la magia arcana y el acero manchado de

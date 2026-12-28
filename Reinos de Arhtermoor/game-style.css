@@ -28,7 +28,10 @@
     height: 100%;
     object-fit: cover;
     transform: scale(1.05);
-    filter: brightness(0.4) contrast(1.1) saturate(0.85); /* Darker and more cinematic */
+    object-position: center 38%;
+    /* Un punto mas clara que antes: el emblema nuevo aguanta mas luz detras
+       y asi se ven el castillo y los rayos. */
+    filter: brightness(0.52) contrast(1.12) saturate(0.9);
     animation: slowZoom 25s ease-in-out infinite alternate;
 }
 
@@ -49,15 +52,71 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, rgba(3,4,8,0.2) 0%, rgba(2,2,4,0.95) 100%);
+    /* Viñeta algo menos cerrada que antes, para que el castillo y la figura
+       del fondo no queden en negro del todo detras del emblema. */
+    background:
+        radial-gradient(ellipse 78% 86% at 50% 44%, rgba(3,4,8,0.08) 0%, rgba(2,2,4,0.86) 100%),
+        linear-gradient(to bottom, rgba(2,2,4,0.55) 0%, rgba(2,2,4,0) 22%, rgba(2,2,4,0) 68%, rgba(2,2,4,0.8) 100%);
     z-index: -1;
 }
 
+/* ---- El emblema de la portada -------------------------------------------
+   El logo es un PNG apaisado con transparencia. Va dentro de .logo-epico
+   para poder ponerle un resplandor detrás sin tocar la imagen. El brillo se
+   queda dentro del ancho del logo a propósito: si sobresaliera, el móvil
+   tendría barra de desplazamiento horizontal. */
+.logo-epico {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 2.4rem;
+}
+
+.logo-epico::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 260%;
+    background:
+        radial-gradient(ellipse 48% 34% at 50% 50%, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0) 72%),
+        radial-gradient(ellipse 62% 26% at 50% 50%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 78%);
+    pointer-events: none;
+    animation: aliento-emblema 8s ease-in-out infinite;
+}
+
+/* Una línea de luz bajo el emblema, como el filo de una hoja */
+.logo-epico::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    transform: translateX(-50%);
+    width: 62%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    pointer-events: none;
+}
+
+@keyframes aliento-emblema {
+    0%, 100% { opacity: 0.75; }
+    50%      { opacity: 1; }
+}
+
 .athermoor-logo {
-    width: 600px;
-    max-width: 90vw;
-    margin-bottom: 2rem;
-    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 15px rgba(212, 175, 55, 0.1));
+    position: relative;
+    /* Grande en pantalla ancha, pero sin comerse los margenes en tablet ni
+       en movil: manda la mas pequena de las tres medidas. */
+    width: min(780px, calc(50vw + 180px), 90vw);
+    height: auto;
+    margin-bottom: 0;
+    filter:
+        drop-shadow(0 20px 40px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 28px rgba(96, 165, 250, 0.28))
+        drop-shadow(0 0 80px rgba(212, 175, 55, 0.18));
 }
 
 .lore-text {
@@ -572,7 +631,7 @@
 }
 
 @media (max-width: 768px) {
-    .athermoor-logo { width: 350px; }
+    .logo-epico { margin-bottom: 1.6rem; }
     .lore-text { font-size: 1.1rem; }
     .trailer-container { padding-top: 5rem; }
     .game-desc { font-size: 1.1rem; }
