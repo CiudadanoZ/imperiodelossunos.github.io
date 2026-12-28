@@ -933,3 +933,394 @@
     .hero-buttons .btn-primary { width: 100%; justify-content: center; }
 }
 /* ================= FIN REMODELACIÓN ================= */
+
+/* =====================================================================
+   ACTUALIZACIÓN DEL 1 DE ENERO DE 2027
+   Temporada 6 (La Corte Blanca), nueva interfaz e inglés.
+   Cuando la actualización deje de ser novedad: quita la sección
+   #novedades del HTML y este bloque hasta «FIN ACTUALIZACIÓN».
+   Marfil y oro, que son los colores de la Corte Blanca en el juego.
+   ===================================================================== */
+:root {
+    --marfil: #f1e9d8;
+    --marfil-apagado: #b9ad95;
+}
+
+/* ------------------------------------------------- Franja de novedades */
+.lanza {
+    padding: 5rem 5% 4.5rem;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(241, 233, 216, 0.09), transparent 62%),
+        linear-gradient(180deg, #0a0910, #14121a);
+    border-top: 1px solid rgba(241, 233, 216, 0.18);
+    border-bottom: 1px solid rgba(241, 233, 216, 0.1);
+}
+
+.lanza-inner { max-width: 1180px; margin: 0 auto; }
+
+.lanza-fecha {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(241, 233, 216, 0.45);
+    border-radius: 2px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    color: var(--marfil);
+    background: rgba(241, 233, 216, 0.06);
+}
+
+.lanza-fecha b { font-size: 1rem; letter-spacing: 2px; }
+
+.lanza h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    color: #fff;
+    margin: 1.2rem 0 0.8rem;
+    line-height: 1.15;
+}
+
+.lanza h2 span { color: var(--marfil); }
+
+.lanza-sub {
+    color: #a89e8f;
+    max-width: 680px;
+    line-height: 1.85;
+    margin-bottom: 2.8rem;
+}
+
+.lanza-sub b { color: #ece4da; }
+
+.lanza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.4rem;
+}
+
+.lanza-card {
+    position: relative;
+    padding: 1.9rem 1.6rem 1.7rem;
+    background: rgba(18, 16, 24, 0.75);
+    border: 1px solid rgba(241, 233, 216, 0.16);
+    border-top: 2px solid rgba(241, 233, 216, 0.5);
+    border-radius: 2px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.lanza-card:hover { transform: translateY(-5px); border-color: rgba(241, 233, 216, 0.4); }
+
+.lanza-card .n {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.3rem;
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: rgba(241, 233, 216, 0.1);
+}
+
+.lanza-card i {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--marfil);
+    margin-bottom: 0.9rem;
+}
+
+.lanza-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.lanza-card p { color: #9c9389; font-size: 0.92rem; line-height: 1.75; }
+.lanza-card p b { color: #ece4da; }
+
+/* ------------------------------------------------------- Los cuatro actos */
+.actos {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 0;
+    margin: 0 0 2rem;
+}
+
+.actos li {
+    position: relative;
+    padding: 1.2rem 1.1rem 1.1rem;
+    background: rgba(18, 16, 24, 0.6);
+    border: 1px solid rgba(241, 233, 216, 0.14);
+    border-radius: 2px;
+}
+
+.actos .dia {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--marfil-apagado);
+    margin-bottom: 0.45rem;
+}
+
+.actos b {
+    display: block;
+    font-family: 'Cinzel', serif;
+    color: #ece4da;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+}
+
+.actos span.q { display: block; color: #8f867c; font-size: 0.84rem; line-height: 1.6; }
+
+/* --------------------------------------------------- Antes y después */
+.antes-despues {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+    margin-bottom: 1.4rem;
+}
+
+.ad-fig { margin: 0; position: relative; }
+
+/* Las dos capturas no tienen la misma proporción: se recortan a la misma para
+   que la comparación sea justa. */
+.ad-fig img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1100 / 688;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ad-fig .etq {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    border-radius: 2px;
+    background: rgba(8, 7, 11, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #8f867c;
+}
+
+.ad-fig.nueva .etq { color: #141008; background: var(--marfil); border-color: var(--marfil); }
+.ad-fig.nueva img { border-color: rgba(241, 233, 216, 0.4); }
+
+.ad-pie { text-align: center; color: #8f867c; font-size: 0.88rem; line-height: 1.7; }
+.ad-pie b { color: #ece4da; }
+
+/* --------------------------------------------- Galería de la interfaz */
+.ui-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.4rem;
+    margin-top: 2.5rem;
+}
+
+.ui-galeria figure { margin: 0; }
+
+.ui-galeria img {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.ui-galeria figure:hover img { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.45); }
+
+.ui-galeria figcaption { margin-top: 0.8rem; color: #8f867c; font-size: 0.86rem; line-height: 1.65; }
+.ui-galeria figcaption b { display: block; color: #ece4da; font-family: 'Cinzel', serif; font-size: 0.98rem; margin-bottom: 0.2rem; }
+
+/* ------------------------------------------------------------ Idioma */
+.idioma-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.idioma-txt h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.idioma-txt p { color: #a89e8f; line-height: 1.85; margin-bottom: 1.2rem; }
+.idioma-txt p b { color: #ece4da; }
+
+.idioma-chips { display: flex; gap: 0.7rem; margin-bottom: 1.5rem; }
+
+.idioma-chips span {
+    padding: 0.45rem 1.1rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #8f867c;
+}
+
+.idioma-chips span.on { background: rgba(212, 175, 55, 0.14); border-color: var(--accent-gold); color: #ffd76e; }
+
+.idioma-shot { margin: 0; }
+
+.idioma-shot img {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.idioma-shot figcaption { margin-top: 0.8rem; color: #8f867c; font-size: 0.86rem; text-align: center; }
+
+/* ----------------------------------------------- Temporada 6 en marfil */
+.season-hero.corte {
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(241, 233, 216, 0.08), transparent 60%),
+        linear-gradient(180deg, #0b0a10, #100e16);
+}
+
+.season-hero.corte .season-badge {
+    border-color: rgba(241, 233, 216, 0.5);
+    color: var(--marfil);
+    background: rgba(241, 233, 216, 0.07);
+}
+
+.season-hero.corte {
+    border-top-color: rgba(241, 233, 216, 0.22);
+    border-bottom-color: rgba(241, 233, 216, 0.22);
+}
+
+/* El titular lleva un degradado con relleno transparente: para cambiarle el
+   color hay que cambiar el degradado, no el «color». */
+.season-hero.corte h2 span { background: linear-gradient(90deg, #f1e9d8, #d4af37); }
+
+.season-hero.corte .season-boss {
+    background: rgba(241, 233, 216, 0.06);
+    border-color: rgba(241, 233, 216, 0.28);
+}
+.season-hero.corte .season-zones li { border-bottom-color: rgba(241, 233, 216, 0.1); }
+
+.season-hero.corte .season-zones .z {
+    color: var(--marfil);
+    background: rgba(241, 233, 216, 0.1);
+    border-color: rgba(241, 233, 216, 0.38);
+}
+.season-hero.corte .season-boss i { color: var(--marfil); }
+.season-hero.corte .season-shot img { border-color: rgba(241, 233, 216, 0.3); }
+
+/* La columna de texto es muy alta (cuatro actos y ocho zonas): la captura se
+   queda pegada arriba para que siga a la vista mientras se lee. */
+@media (min-width: 901px) {
+    .season-hero.corte .season-hero-inner { align-items: start; }
+    .season-hero.corte .season-shot { position: sticky; top: 110px; }
+}
+
+/* La lista de zonas de Alba Regia va en dos columnas: son ocho */
+.season-zones.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+.season-zones.dos li:nth-last-child(2) { border-bottom: 0; }
+
+/* Nombre de la zona a la izquierda y su acto a la derecha, en la misma línea */
+.season-hero.corte .season-zones b {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+/* Etiqueta del acto al que pertenece cada zona */
+.season-zones .acto-tag {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.66rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--marfil-apagado);
+    border: 1px solid rgba(241, 233, 216, 0.22);
+    border-radius: 2px;
+    vertical-align: 2px;
+}
+
+/* Gachapón de la Corte Blanca (aún sin ilustración propia).
+   Va con .gacha-art--general, que es quien pone la cartela centrada. */
+.gacha-art--court {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(241, 233, 216, 0.12), transparent 65%),
+        linear-gradient(135deg, #0b0a10 0%, #211c2b 55%, #0b0a10 100%) !important;
+}
+
+.gacha-art--court i { color: var(--marfil) !important; text-shadow: 0 0 30px rgba(241, 233, 216, 0.4) !important; }
+.gacha-art--court span { color: rgba(241, 233, 216, 0.8) !important; }
+.gacha-tag.corte { border: 1px solid rgba(241, 233, 216, 0.55); color: var(--marfil); }
+
+@media (max-width: 900px) {
+    .idioma-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .antes-despues { grid-template-columns: 1fr; }
+    .season-zones.dos { grid-template-columns: 1fr; }
+    .season-zones.dos li:nth-last-child(2) { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+}
+/* ================= FIN ACTUALIZACIÓN ================= */
+
+/* La captura del Trono de la Eternidad, dentro de su propia sección */
+.ascension-shot { margin: 2.5rem 0 0; }
+
+.ascension-shot img {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.ascension-shot figcaption { margin-top: 0.8rem; color: #8f867c; font-size: 0.86rem; }
+
+.ascension-desc b { color: #d4af37; }
+
+/* La portada del juego, al pie de la franja de novedades */
+.lanza-shot { margin: 2.6rem 0 0; }
+
+.lanza-shot img {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(241, 233, 216, 0.3);
+}
+
+.lanza-shot figcaption { margin-top: 0.8rem; color: #8f867c; font-size: 0.86rem; text-align: center; }
+
+/* Las dos capturas del idioma, una debajo de otra */
+.idioma-shots { display: grid; gap: 1.6rem; }
+
+/* La captura de las clases va centrada, como el resto de la sección */
+.clase-shot { max-width: 900px; margin: 3rem auto 0; text-align: center; }
+
+/* Aviso bajo el tráiler: está grabado con la interfaz anterior */
+.trailer-aviso {
+    max-width: 800px;
+    margin: 1.4rem auto 0;
+    text-align: center;
+    color: #8f867c;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.trailer-aviso b { color: #d4af37; }
+
+/* En móvil la columna de texto de la temporada no debe estirarse más que la
+   pantalla: sin minmax(0,...) el párrafo del jefe la ensancha y la página
+   se va de lado. */
+@media (max-width: 900px) {
+    .season-hero-inner { grid-template-columns: minmax(0, 1fr); }
+}
