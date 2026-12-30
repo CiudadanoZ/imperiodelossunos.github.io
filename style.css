@@ -287,12 +287,21 @@ nav a:hover::after {
     transform: translateX(-50%);
 }
 
+/* Rejilla flexible y centrada: con cuatro juegos salen tres arriba y uno
+   abajo, y ese ultimo queda en el medio en vez de solo a la izquierda. */
 .games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
     gap: 3.5rem;
     max-width: 1400px;
     margin: 0 auto;
+}
+
+.games-grid > .game-card {
+    flex: 0 1 360px;
+    min-width: 0;
 }
 
 .game-card {
@@ -361,6 +370,11 @@ nav a:hover::after {
     background: linear-gradient(135deg, #051421 0%, #0d324d 100%);
 }
 
+/* Fondo de la tarjeta de «Mas Alla de TSW». El juego esta retirado de
+   «Nuestros Juegos» desde el 30 de diciembre de 2026, pero la regla se queda
+   aqui por si vuelve: con volver a poner su tarjeta en index.html basta.
+   Lo mismo vale para img/valdoria.png y img/slasher.png, que siguen en su
+   sitio aunque ahora no los use nadie. */
 .matsw {
     background: linear-gradient(135deg, #0a1118 0%, #152c38 100%);
 }
